@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Grocery Shop — Admin Dashboard for managing products, categories, orders, users, and stock.">
+  <title>Online Grocery Shop | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-dashboard-body">
+  <header class="admin-portal-bar">
+    <a class="brand" href="admin.html">
+      <span class="brand-mark">G</span>
+      <span>Online Grocery <span class="brand-green">Shop</span><small>ADMIN DASHBOARD</small></span>
+    </a>
+
+    <div class="admin-portal-user">
+      <span class="store-live-indicator" id="adminStoreStatusBadge">Store Open</span>
+      <span class="admin-operator-pill" id="adminOperatorName">Admin</span>
+      <button class="btn btn-outline btn-sm" id="adminRefreshBtn" type="button">↻ Sync</button>
+      <button class="btn btn-danger btn-sm" id="adminLogoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="workspace-view" aria-label="Admin Dashboard">
+    <div class="workspace-shell admin-shell">
+      <div class="workspace-header admin-header" style="margin-bottom:18px;padding-bottom:16px;">
+        <div>
+          <div class="eyebrow">STORE ADMINISTRATION</div>
+          <h2>Admin <em>Dashboard</em></h2>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" id="adminTabs" aria-label="Admin navigation">
+        <button class="admin-tab active" type="button" data-admin-tab="overview">Dashboard Overview</button>
+        <button class="admin-tab" type="button" data-admin-tab="products">Manage Products</button>
+        <button class="admin-tab" type="button" data-admin-tab="categories">Manage Categories</button>
+        <button class="admin-tab" type="button" data-admin-tab="orders">Manage Orders <span class="tab-badge hidden" id="adminOrdersBadge">0</span></button>
+        <button class="admin-tab" type="button" data-admin-tab="users">Manage Users</button>
+        <button class="admin-tab" type="button" data-admin-tab="stock">Stock Management <span class="tab-badge hidden" id="adminLowStockBadge">0</span></button>
+      </nav>
+
+      <div id="adminTabContent" class="admin-tab-content">
+        <div class="loading">Verifying administrator session...</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" id="modalContent" role="dialog" aria-modal="true"></section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Grocery Shop — Sign in to shop fresh groceries or manage store operations.">
+  <title>Online Grocery Shop | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-hero-body">
+  <div class="login-hero-overlay"></div>
+
+  <main class="login-stage">
+    <section class="login-card" aria-label="Authentication">
+      <div class="login-brand">
+        <span class="brand-mark">G</span>
+        <div>
+          <span class="login-brand-title">Online Grocery Shop</span>
+        </div>
+      </div>
+
+      <div id="authNotice" class="auth-notice hidden"></div>
+      <div id="authError" class="auth-error hidden"></div>
+
+      <!-- LOGIN VIEW -->
+      <div id="loginPanel">
+        <h1 class="login-title">Sign In</h1>
+
+        <form class="modal-form" id="commonLoginForm">
+          <label>Email
+            <input type="email" name="email" id="loginEmail" required placeholder="name@example.com" autocomplete="username">
+          </label>
+
+          <label>Password
+            <div class="password-field">
+              <input type="password" name="password" id="loginPassword" required minlength="8" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="toggle-pw-btn" data-toggle-pw="loginPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </label>
+
+          <div class="login-links-row">
+            <button type="button" class="text-action-btn" id="openForgotBtn">Forgot Password?</button>
+          </div>
+
+          <button class="btn btn-primary full" type="submit" id="loginSubmitBtn">Login</button>
+        </form>
+
+        <div class="login-footer-switch">
+          <span>New user?</span>
+          <button type="button" class="text-action-btn" id="openRegisterBtn">Create Account</button>
+        </div>
+      </div>
+
+      <!-- REGISTER VIEW -->
+      <div id="registerPanel" class="hidden">
+        <h1 class="login-title">Create Account</h1>
+
+        <form class="modal-form" id="commonRegisterForm">
+          <label>Full Name
+            <input type="text" name="name" id="regName" required maxlength="100" placeholder="Enter your name" autocomplete="name">
+          </label>
+
+          <label>Email
+            <input type="email" name="email" id="regEmail" required placeholder="name@example.com" autocomplete="email">
+          </label>
+
+          <label>Password
+            <div class="password-field">
+              <input type="password" name="password" id="regPassword" required minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password">
+              <button type="button" class="toggle-pw-btn" data-toggle-pw="regPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </label>
+
+          <button class="btn btn-primary full" type="submit" id="registerSubmitBtn">Create Account</button>
+        </form>
+
+        <div class="login-footer-switch">
+          <span>Already have an account?</span>
+          <button type="button" class="text-action-btn" data-back-login>Back to Login</button>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <div id="forgotPanel" class="hidden">
+        <h1 class="login-title">Reset Password</h1>
+
+        <form class="modal-form" id="forgotRequestForm">
+          <label>Registered Email
+            <input type="email" name="email" id="forgotEmail" required placeholder="name@example.com" autocomplete="email">
+          </label>
+          <button class="btn btn-primary full" type="submit" id="forgotRequestBtn">Send Reset Code</button>
+        </form>
+
+        <form class="modal-form hidden" id="resetConfirmForm">
+          <label>Verification Code
+            <input type="text" name="code" id="resetCodeInput" required maxlength="6" placeholder="6-digit code">
+          </label>
+          <label>New Password
+            <div class="password-field">
+              <input type="password" name="newPassword" id="resetNewPassword" required minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password">
+              <button type="button" class="toggle-pw-btn" data-toggle-pw="resetNewPassword" aria-label="Show password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </label>
+          <button class="btn btn-primary full" type="submit" id="resetConfirmBtn">Update Password</button>
+        </form>
+
+        <div class="login-footer-switch">
+          <button type="button" class="text-action-btn" data-back-login>← Back to Login</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
