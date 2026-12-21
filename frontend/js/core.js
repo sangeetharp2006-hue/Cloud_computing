@@ -1,4 +1,4 @@
-const API = window.location.port === "5000" ? "/api" : "http://localhost:5000/api";
+const API = "https://cloud-computing-4s62.onrender.com/api";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
 
