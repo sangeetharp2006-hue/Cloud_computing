@@ -170,22 +170,20 @@ async function initDb() {
     }
   }
 
-  const adminCheck = await db.query("SELECT id FROM users WHERE role='admin' LIMIT 1");
-  if (!adminCheck.rows.length) {
-    const adminEmail = (process.env.ADMIN_EMAIL || "admin@onlinegrocery.com").trim().toLowerCase();
-    const adminPassword = process.env.ADMIN_PASSWORD || "Admin@1234";
-    const adminName = process.env.ADMIN_NAME || "Store Admin";
-    const existingUser = await db.query("SELECT id FROM users WHERE email=$1", [adminEmail]);
-    if (existingUser.rows.length) {
-      await db.query("UPDATE users SET role='admin' WHERE id=$1", [existingUser.rows[0].id]);
-    } else {
-      const hash = await bcrypt.hash(adminPassword, 12);
-      await db.query(
-        "INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')",
-        [adminName, adminEmail, hash]
-      );
-    }
-    console.log(`Admin account ready: ${adminEmail}`);
+  const adminEmail = (process.env.ADMIN_EMAIL || "admin@onlinegrocery.com").trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || "Admin@1234";
+  const adminName = process.env.ADMIN_NAME || "Store Admin";
+  const existingAdmin = await db.query("SELECT id, role FROM users WHERE email=$1", [adminEmail]);
+  if (!existingAdmin.rows.length) {
+    const hash = await bcrypt.hash(adminPassword, 12);
+    await db.query(
+      "INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'admin')",
+      [adminName, adminEmail, hash]
+    );
+    console.log(`Admin account created: ${adminEmail}`);
+  } else if (existingAdmin.rows[0].role !== "admin") {
+    await db.query("UPDATE users SET role='admin' WHERE id=$1", [existingAdmin.rows[0].id]);
+    console.log(`Admin role restored for: ${adminEmail}`);
   }
 }
 

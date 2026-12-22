@@ -1,4 +1,6 @@
-const API = "https://cloud-computing-4s62.onrender.com/api";
+const API = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://localhost:5000/api"
+  : "https://cloud-computing-4s62.onrender.com/api";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
 

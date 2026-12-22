@@ -10,20 +10,47 @@ const initDb = require("./initDb");
 const { auth, requireAdmin } = require("./middleware/auth");
 
 const app = express();
+app.set("trust proxy", 1);
 
-const configuredOrigins = (process.env.CLIENT_ORIGIN || "http://127.0.0.1:5500,http://localhost:5500,http://localhost:5000,http://127.0.0.1:5000")
+const defaultOrigins = [
+  "http://127.0.0.1:5500",
+  "http://localhost:5500",
+  "http://localhost:5000",
+  "http://127.0.0.1:5000",
+  "https://cloud-computing-4s62.onrender.com",
+  "https://cloud-computing-cyan-seven.vercel.app",
+  "https://cloud-computing-hx8de5oef-sangeetharp2006-5061s-projects.vercel.app"
+];
+
+if (process.env.RENDER_EXTERNAL_URL) {
+  defaultOrigins.push(process.env.RENDER_EXTERNAL_URL);
+}
+
+const envOrigins = (process.env.CLIENT_ORIGIN || "")
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || configuredOrigins.includes(origin)) return callback(null, true);
-      return callback(null, false);
-    }
-  })
-);
+const allowedOrigins = new Set([...defaultOrigins, ...envOrigins]);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, "");
+  if (allowedOrigins.has(normalized)) return true;
+  return /^https:\/\/cloud-computing(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized);
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (isAllowedOrigin(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 app.use(express.json({ limit: "2mb" }));
 app.use("/api/auth/login", rateLimit({ windowMs: 15 * 60 * 1000, max: 40 }));
 app.use("/api/auth/forgot-password", rateLimit({ windowMs: 15 * 60 * 1000, max: 20 }));
